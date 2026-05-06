@@ -107,4 +107,21 @@ const remove = async (req, res) => {
   }
 }
 
-module.exports = { getAll, getById, create, update, remove }
+const getStats = async (req, res) => {
+  try {
+    const total = await prisma.property.count()
+    const available = await prisma.property.count({ where: { available: true } })
+    const avgPrice = await prisma.property.aggregate({ _avg: { price: true } })
+
+    res.json({
+      total,
+      available,
+      unavailable: total - available,
+      averagePrice: Math.round(avgPrice._avg.price || 0)
+    })
+  } catch (error) {
+    res.status(500).json({ error: 'Error interno del servidor' })
+  }
+}
+
+module.exports = { getAll, getById, create, update, remove, getStats }

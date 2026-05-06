@@ -5,6 +5,7 @@ const authMiddleware = require('../middlewares/auth')
 const { validateBody, validateParams, validateQuery } = require('../middlewares/validate')
 
 // Rutas públicas
+router.get('/stats', propertyController.getStats)
 router.get('/', validateQuery, propertyController.getAll)
 router.get('/:id', validateParams, propertyController.getById)
 
